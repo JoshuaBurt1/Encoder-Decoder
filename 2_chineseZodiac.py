@@ -5,18 +5,18 @@ from matplotlib.patches import Polygon
 
 # 12 cycle entries: each slot is a list of stacked (multiply, add) pairs
 CYCLE_12 = [
-    [("1*79", "1+79")],
-    [("2*79", "2+79")],
-    [("3*79", "3+79")],
-    [("4*1", "4+1"), ("4*2", "4+2")],
-    [("5*1", "5+1"), ("5*2", "5+2")],
-    [("6*1", "6+1"), ("6*2", "6+2")],
-    [("7*24", "7+24"), ("7*45", "7+45")],
-    [("8*24", "8+24"), ("8*45", "8+45")],
-    [("9*24", "9+24"), ("9*45", "9+45")],
-    [("10*92", "10+92"), ("10*235", "10+235")],
-    [("11*92", "11+92"), ("11*235", "11+235")],
-    [("12*1", "12+1")],
+    [("1×79", "1+79")],
+    [("2×79", "2+79")],
+    [("3×79", "3+79")],
+    [("4×1", "4+1"), ("4×2", "4+2")],
+    [("5×1", "5+1"), ("5×2", "5+2")],
+    [("6×1", "6+1"), ("6×2", "6+2")],
+    [("7×24", "7+24"), ("7×45", "7+45")],
+    [("8×24", "8+24"), ("8×45", "8+45")],
+    [("9×24", "9+24"), ("9×45", "9+45")],
+    [("10×92", "10+92"), ("10×235", "10+235")],
+    [("11×92", "11+92"), ("11×235", "11+235")],
+    [("12×1", "12+1")],
 ]
 
 # Configuration
@@ -25,7 +25,7 @@ CLOCKWISE = True             # True for 1 -> 12 clockwise, False for counter-clo
 ORIENTATION_MODE = "raw"     # "raw" (parallel to edge, can be upside-down), "upright", or "radial"
 EDGE_OFFSET = 1.05           # Outward distance from each edge midpoint
 FONT_SIZE = 14.5
-PINK_SLOT_INDICES = {11}     # Standalone 1 entry (12*1 / 12+1)
+PINK_SLOT_INDICES = {11}     # Standalone 1 entry (12×1 / 12+1)
 DIVIDER_POINTS = (1, 7)      # 1-based vertex numbers for the dashed split line
 OUTPUT_FILE = "cycle_12.png"
 
@@ -44,7 +44,7 @@ def entry_color(slot_idx, groups):
         return PALETTE["pink"]
 
     tokens = {
-        expr.split("*")[1] if "*" in expr else expr.split("+")[1]
+        expr.split("×")[1] if "×" in expr else expr.split("+")[1]
         for mul_expr, add_expr in groups
         for expr in (mul_expr, add_expr)
     }
